@@ -1,0 +1,31 @@
+/.DS_Store
+/tmp
+/log
+/coverage
+.env
+.env.*
+/.bundle
+/vendor/bundle
+node_modules/
+/.idea
+/.vscode
+.byebug_history
+/*.sqlite3
+/db/*.sqlite3
+public/packs
+public/packs-test
+/tmp/*
+/log/*
+/.sass-cache
+*.gem
+*.rbc
+capybara-*.html
+rerun.txt
+doc/api
+*.swp
+
+# Mac
+.DS_Store
+
+# Ignore credentials
+/config/credentials.yml.enc
