@@ -1,6 +1,10 @@
-# MiniProjectForUsAll
+# miniproject-forusall
 
 Proyecto para gestionar solicitudes de permisos/ausencias de empleados (API JSON + vistas SSR).
+
+Descripción corta:
+
+Technical interview project - AI first
 
 Estructura principal:
 

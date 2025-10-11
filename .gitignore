@@ -29,3 +29,44 @@ doc/api
 
 # Ignore credentials
 /config/credentials.yml.enc
+
+# Additional Rails/Dev ignores
+.rspec
+/db/*.sqlite3-journal
+/db/*.sqlite3-[0-9]*
+/public/system
+/spec/tmp
+*.orig
+pickle-email-*.html
+
+# Keep log/tmp placeholders
+!/log/.keep
+!/tmp/.keep
+
+# Secrets and master key (uncomment only if you intentionally track them)
+config/initializers/secret_token.rb
+config/master.key
+
+# dotenv patterns
+.env*.local
+
+# RVM and bundler
+.rvmrc
+
+# Vendor assets and bower
+/vendor/assets/bower_components
+*.bowerrc
+bower.json
+
+# Pow
+.powenv
+
+# Preact/JS/Yarn
+/yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+
+# Storage and uploads
+/storage/*
+!/storage/.keep
+/public/uploads
