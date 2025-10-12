@@ -66,9 +66,9 @@ sleep 10
 
 # Run database setup
 print_status "Setting up database..."
-docker-compose run --rm web bundle exec rails db:create
-docker-compose run --rm web bundle exec rails db:migrate
-docker-compose run --rm web bundle exec rails db:seed
+bundle exec rails db:create
+bundle exec rails db:migrate
+bundle exec rails db:seed
 
 # Start all services
 print_status "Starting all services..."
