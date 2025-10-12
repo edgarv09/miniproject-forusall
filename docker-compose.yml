@@ -46,7 +46,7 @@ services:
   #   container_name: leave_management_web
   #   environment:
   #     - RAILS_ENV=development
-  #     - DATABASE_URL=postgres://postgres:password@db:5432/leave_management_system_development
+  #     - DATABASE_URL=postgres://postgres:password@db:5433/leave_management_system_development
   #     - REDIS_URL=redis://:redispassword@redis:6379/1
   #     - SECRET_KEY_BASE=development_secret_key_base_change_in_production
   #     - RAILS_SERVE_STATIC_FILES=true
