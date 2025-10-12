@@ -1,0 +1,171 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: leave_management_db
+    environment:
+      POSTGRES_DB: leave_management_system_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d leave_management_system_development"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app_network
+
+  # Redis for caching and Sidekiq
+  redis:
+    image: redis:7-alpine
+    container_name: leave_management_redis
+    command: redis-server --appendonly yes --requirepass redispassword
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - app_network
+
+  # Rails Web Application
+  web:
+    build: .
+    container_name: leave_management_web
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgres://postgres:password@db:5432/leave_management_system_development
+      - REDIS_URL=redis://:redispassword@redis:6379/1
+      - SECRET_KEY_BASE=development_secret_key_base_change_in_production
+      - RAILS_SERVE_STATIC_FILES=true
+      - RAILS_LOG_TO_STDOUT=true
+    volumes:
+      - .:/app
+      - bundle_cache:/usr/local/bundle
+      - node_modules:/app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app_network
+    stdin_open: true
+    tty: true
+
+  # Sidekiq Background Jobs
+  sidekiq:
+    build: .
+    container_name: leave_management_sidekiq
+    command: bundle exec sidekiq
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgres://postgres:password@db:5432/leave_management_system_development
+      - REDIS_URL=redis://:redispassword@redis:6379/1
+      - SECRET_KEY_BASE=development_secret_key_base_change_in_production
+    volumes:
+      - .:/app
+      - bundle_cache:/usr/local/bundle
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app_network
+    restart: unless-stopped
+
+  # Sidekiq Web UI (for monitoring jobs)
+  sidekiq_web:
+    image: redis:7-alpine
+    container_name: leave_management_sidekiq_web
+    command: >
+      sh -c "
+        apk add --no-cache curl &&
+        while ! curl -s http://web:3000/health > /dev/null; do
+          echo 'Waiting for web service...';
+          sleep 2;
+        done;
+        echo 'Web service is ready!';
+        tail -f /dev/null
+      "
+    ports:
+      - "4567:4567"
+    depends_on:
+      - web
+      - redis
+    networks:
+      - app_network
+
+  # MailHog for email testing (development only)
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: leave_management_mailhog
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web UI
+    networks:
+      - app_network
+
+  # pgAdmin for database management (development only)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: leave_management_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@acme.io
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  # Redis Commander for Redis management (development only)
+  redis_commander:
+    image: rediscommander/redis-commander:latest
+    container_name: leave_management_redis_commander
+    environment:
+      REDIS_HOSTS: local:redis:6379:0:redispassword
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - app_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  bundle_cache:
+    driver: local
+  node_modules:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
