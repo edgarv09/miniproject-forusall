@@ -27,7 +27,6 @@ COPY Gemfile Gemfile.lock ./
 
 # Install Ruby gems
 RUN bundle config --global frozen 1 && \
-    bundle config --global without 'development test' && \
     bundle install --jobs=4 --retry=3
 
 # Copy package.json if exists (for Node.js dependencies)
