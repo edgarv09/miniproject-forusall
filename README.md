@@ -1,19 +1,24 @@
-# miniproject-forusall
+# README
 
-Proyecto para gestionar solicitudes de permisos/ausencias de empleados (API JSON + vistas SSR).
+This README would normally document whatever steps are necessary to get the
+application up and running.
 
-Descripción corta:
+Things you may want to cover:
 
-Technical interview project - AI first
+* Ruby version
 
-Estructura principal:
+* System dependencies
 
-- `docs/` – requisitos, features en BDD y tracker de proyecto.
+* Configuration
 
-Cómo empezar (local):
+* Database creation
 
-1. Instalar dependencias (ej. Ruby / Rails / Node según `Gemfile`/`package.json`).
-2. Configurar base de datos: `rails db:create db:migrate`.
-3. Ejecutar tests: `bundle exec rspec` (si aplica).
+* Database initialization
 
-Nota: este repositorio aún puede no contener código de aplicación; los archivos `docs/` describen requisitos iniciales.
+* How to run the test suite
+
+* Services (job queues, cache servers, search engines, etc.)
+
+* Deployment instructions
+
+* ...

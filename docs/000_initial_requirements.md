@@ -37,7 +37,7 @@ The project is intentionally left **a little open-ended**: you can choose the ex
 
 ## Technical Requirements
 
-#### Backend (Rails 8+)
+### Backend (Rails 8+)
 
 - **Authentication**: Devise or a simple session-based auth
 - **Authorization**: Role-based permissions
