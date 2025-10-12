@@ -91,18 +91,16 @@ services:
 
   # Sidekiq Web UI (for monitoring jobs)
   sidekiq_web:
-    image: redis:7-alpine
+    build: .
     container_name: leave_management_sidekiq_web
-    command: >
-      sh -c "
-        apk add --no-cache curl &&
-        while ! curl -s http://web:3000/health > /dev/null; do
-          echo 'Waiting for web service...';
-          sleep 2;
-        done;
-        echo 'Web service is ready!';
-        tail -f /dev/null
-      "
+    command: bundle exec rackup -p 4567 config/sidekiq_web.ru
+    environment:
+      - RAILS_ENV=development
+      - REDIS_URL=redis://:redispassword@redis:6379/1
+      - SECRET_KEY_BASE=development_secret_key_base_change_in_production
+    volumes:
+      - .:/app
+      - bundle_cache:/usr/local/bundle
     ports:
       - "4567:4567"
     depends_on:
