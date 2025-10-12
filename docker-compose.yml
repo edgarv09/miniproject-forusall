@@ -14,7 +14,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d leave_management_system_development"]
       interval: 10s
@@ -41,31 +41,31 @@ services:
       - app_network
 
   # Rails Web Application
-  web:
-    build: .
-    container_name: leave_management_web
-    environment:
-      - RAILS_ENV=development
-      - DATABASE_URL=postgres://postgres:password@db:5432/leave_management_system_development
-      - REDIS_URL=redis://:redispassword@redis:6379/1
-      - SECRET_KEY_BASE=development_secret_key_base_change_in_production
-      - RAILS_SERVE_STATIC_FILES=true
-      - RAILS_LOG_TO_STDOUT=true
-    volumes:
-      - .:/app
-      - bundle_cache:/usr/local/bundle
-      - node_modules:/app/node_modules
-    ports:
-      - "3000:3000"
-    depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - app_network
-    stdin_open: true
-    tty: true
+  # web:
+  #   build: .
+  #   container_name: leave_management_web
+  #   environment:
+  #     - RAILS_ENV=development
+  #     - DATABASE_URL=postgres://postgres:password@db:5433/leave_management_system_development
+  #     - REDIS_URL=redis://:redispassword@redis:6379/1
+  #     - SECRET_KEY_BASE=development_secret_key_base_change_in_production
+  #     - RAILS_SERVE_STATIC_FILES=true
+  #     - RAILS_LOG_TO_STDOUT=true
+  #   volumes:
+  #     - .:/app
+  #     - bundle_cache:/usr/local/bundle
+  #     - node_modules:/app/node_modules
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   networks:
+  #     - app_network
+  #   stdin_open: true
+  #   tty: true
 
   # Sidekiq Background Jobs
   sidekiq:
@@ -104,7 +104,7 @@ services:
     ports:
       - "4567:4567"
     depends_on:
-      - web
+      # - web
       - redis
     networks:
       - app_network
