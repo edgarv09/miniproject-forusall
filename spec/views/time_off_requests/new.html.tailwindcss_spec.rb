@@ -18,7 +18,6 @@ RSpec.describe "time_off_requests/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", time_off_requests_path, "post" do
-
       assert_select "input[name=?]", "time_off_request[user_id]"
 
       assert_select "input[name=?]", "time_off_request[time_off_type_id]"

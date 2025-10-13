@@ -15,7 +15,6 @@ RSpec.describe "audit_logs/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", audit_logs_path, "post" do
-
       assert_select "input[name=?]", "audit_log[actor_id]"
 
       assert_select "input[name=?]", "audit_log[entity_type]"

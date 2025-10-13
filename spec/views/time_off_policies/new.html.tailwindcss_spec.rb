@@ -16,7 +16,6 @@ RSpec.describe "time_off_policies/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", time_off_policies_path, "post" do
-
       assert_select "input[name=?]", "time_off_policy[time_off_type_id]"
 
       assert_select "input[name=?]", "time_off_policy[department_id]"

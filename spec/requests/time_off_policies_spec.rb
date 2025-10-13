@@ -13,7 +13,6 @@ require 'rails_helper'
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe "/time_off_policies", type: :request do
-  
   # This should return the minimal set of attributes required to create a valid
   # TimeOffPolicy. As you add validations to TimeOffPolicy, be sure to
   # adjust the attributes here as well.

@@ -16,7 +16,6 @@ RSpec.describe "leave_balances/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", leave_balances_path, "post" do
-
       assert_select "input[name=?]", "leave_balance[user_id]"
 
       assert_select "input[name=?]", "leave_balance[time_off_type_id]"

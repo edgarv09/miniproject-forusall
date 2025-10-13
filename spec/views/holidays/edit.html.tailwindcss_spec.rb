@@ -17,7 +17,6 @@ RSpec.describe "holidays/edit", type: :view do
     render
 
     assert_select "form[action=?][method=?]", holiday_path(holiday), "post" do
-
       assert_select "input[name=?]", "holiday[name]"
 
       assert_select "input[name=?]", "holiday[country_code]"

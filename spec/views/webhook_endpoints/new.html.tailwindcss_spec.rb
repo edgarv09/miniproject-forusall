@@ -14,7 +14,6 @@ RSpec.describe "webhook_endpoints/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", webhook_endpoints_path, "post" do
-
       assert_select "input[name=?]", "webhook_endpoint[name]"
 
       assert_select "input[name=?]", "webhook_endpoint[url]"

@@ -20,7 +20,6 @@ RSpec.describe "time_off_policies/edit", type: :view do
     render
 
     assert_select "form[action=?][method=?]", time_off_policy_path(time_off_policy), "post" do
-
       assert_select "input[name=?]", "time_off_policy[time_off_type_id]"
 
       assert_select "input[name=?]", "time_off_policy[department_id]"
