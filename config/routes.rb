@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  mount_avo
   resources :audit_logs
   resources :webhook_endpoints
   resources :notifications

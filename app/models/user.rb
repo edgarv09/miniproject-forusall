@@ -28,6 +28,8 @@ class User < ApplicationRecord
 
   # Callbacks
   before_validation :set_defaults, on: :create
+  before_validation :set_default_password, on: :create
+  after_create :send_generated_password_email, if: -> { @generated_password.present? }
 
   # Scopes
   scope :active, -> { where(active: true) }
@@ -58,5 +60,17 @@ class User < ApplicationRecord
     self.role ||= "employee"
     self.active = true if active.nil?
     self.time_zone ||= "America/Bogota"
+  end
+
+  def set_default_password
+    if self.encrypted_password.blank? && self.password.blank?
+      @generated_password = Devise.friendly_token.first(12)
+      self.password = @generated_password
+      self.password_confirmation = @generated_password
+    end
+  end
+
+  def send_generated_password_email
+    UserMailer.send_generated_password(self, @generated_password).deliver_later
   end
 end
