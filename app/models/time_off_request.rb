@@ -33,7 +33,7 @@ class TimeOffRequest < ApplicationRecord
   def update_date_span
     return unless start_date && end_date
 
-    self.date_span = "#{start_date},#{end_date}"
+    self.date_span = start_date..end_date
   end
 
   def overlapping_requests
