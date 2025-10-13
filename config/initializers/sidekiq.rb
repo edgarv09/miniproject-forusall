@@ -29,8 +29,13 @@ end
 # Optional: Protect Sidekiq Web UI with basic auth in non-development environments.
 # Mounting is handled in routes, but it's convenient to have a default protection here.
 if Rails.env.production?
+  sidekiq_web_username = ENV.fetch("SIDEKIQ_WEB_USERNAME", "admin")
+  sidekiq_web_password = ENV["SIDEKIQ_WEB_PASSWORD"]
+  if sidekiq_web_password.nil? || sidekiq_web_password.empty?
+    raise "SIDEKIQ_WEB_PASSWORD environment variable must be set in production for Sidekiq Web UI protection"
+  end
   Sidekiq::Web.use Rack::Auth::Basic do |username, password|
-    ActiveSupport::SecurityUtils.secure_compare(username, ENV.fetch("SIDEKIQ_WEB_USERNAME", "admin")) &
-      ActiveSupport::SecurityUtils.secure_compare(password, ENV.fetch("SIDEKIQ_WEB_PASSWORD", "password"))
+    ActiveSupport::SecurityUtils.secure_compare(username, sidekiq_web_username) &
+      ActiveSupport::SecurityUtils.secure_compare(password, sidekiq_web_password)
   end
 end
