@@ -1,7 +1,7 @@
 <div id="<%= dom_id time_off_policy %>" class="w-full sm:w-auto my-5 space-y-5">
   <div>
     <strong class="block font-medium mb-1">Time off type:</strong>
-    <%= time_off_policy.time_off_type_id %>
+    <%= time_off_policy.time_off_type&.name || "Unknown" %>
   </div>
   <div>
     <strong class="block font-medium mb-1">Department:</strong>
