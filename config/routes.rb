@@ -27,9 +27,9 @@ Rails.application.routes.draw do
 
   # Sidekiq Web UI (only in development, protected for admins)
   if Rails.env.development?
-    require 'sidekiq/web'
+    require "sidekiq/web"
     authenticate :user, ->(u) { u.admin? } do
-      mount Sidekiq::Web => '/sidekiq'
+      mount Sidekiq::Web => "/sidekiq"
     end
   end
 end

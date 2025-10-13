@@ -6,9 +6,9 @@ require "erb"
 sidekiq_config_path = Rails.root.join("config", "sidekiq.yml")
 sidekiq_config = if File.exist?(sidekiq_config_path)
                    YAML.safe_load(ERB.new(File.read(sidekiq_config_path)).result) || {}
-                 else
+else
                    {}
-                 end
+end
 
 redis_url = ENV.fetch("REDIS_URL", "redis://localhost:6379/1")
 
