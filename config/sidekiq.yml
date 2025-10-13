@@ -1,0 +1,7 @@
+# Sidekiq configuration
+# Concurrency and queue weights. Values can be overridden via ENV.
+concurrency: <%= ENV.fetch('SIDEKIQ_CONCURRENCY', 5) %>
+queues:
+  - ["default", 5]
+  - ["mailers", 2]
+  - ["webhooks", 1]
