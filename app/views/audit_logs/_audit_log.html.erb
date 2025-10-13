@@ -1,0 +1,22 @@
+<div id="<%= dom_id audit_log %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Actor:</strong>
+    <%= audit_log.actor_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Entity type:</strong>
+    <%= audit_log.entity_type %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Entity:</strong>
+    <%= audit_log.entity_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Action:</strong>
+    <%= audit_log.action %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Metadata:</strong>
+    <%= audit_log.metadata %>
+  </div>
+</div>

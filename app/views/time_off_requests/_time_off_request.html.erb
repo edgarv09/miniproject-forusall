@@ -1,0 +1,50 @@
+<div id="<%= dom_id time_off_request %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">User:</strong>
+    <%= time_off_request.user_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Time off type:</strong>
+    <%= time_off_request.time_off_type_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Status:</strong>
+    <%= time_off_request.status %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Start date:</strong>
+    <%= time_off_request.start_date %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">End date:</strong>
+    <%= time_off_request.end_date %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Days:</strong>
+    <%= time_off_request.days %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Reason:</strong>
+    <%= time_off_request.reason %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Manager:</strong>
+    <%= time_off_request.manager_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Approved at:</strong>
+    <%= time_off_request.approved_at %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Denied at:</strong>
+    <%= time_off_request.denied_at %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Decision comment:</strong>
+    <%= time_off_request.decision_comment %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Policy snapshot:</strong>
+    <%= time_off_request.policy_snapshot %>
+  </div>
+</div>

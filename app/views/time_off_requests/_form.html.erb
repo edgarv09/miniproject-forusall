@@ -1,0 +1,77 @@
+<%= form_with(model: time_off_request, class: "contents") do |form| %>
+  <% if time_off_request.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(time_off_request.errors.count, "error") %> prohibited this time_off_request from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% time_off_request.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :user_id %>
+    <%= form.text_field :user_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:user_id].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:user_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :time_off_type_id %>
+    <%= form.text_field :time_off_type_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:time_off_type_id].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:time_off_type_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :status %>
+    <%= form.text_field :status, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:status].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:status].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :start_date %>
+    <%= form.date_field :start_date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:start_date].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:start_date].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :end_date %>
+    <%= form.date_field :end_date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:end_date].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:end_date].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :days %>
+    <%= form.text_field :days, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:days].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:days].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :reason %>
+    <%= form.textarea :reason, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:reason].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:reason].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :manager_id %>
+    <%= form.text_field :manager_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:manager_id].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:manager_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :approved_at %>
+    <%= form.datetime_field :approved_at, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:approved_at].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:approved_at].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :denied_at %>
+    <%= form.datetime_field :denied_at, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:denied_at].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:denied_at].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :decision_comment %>
+    <%= form.textarea :decision_comment, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:decision_comment].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:decision_comment].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :policy_snapshot %>
+    <%= form.text_field :policy_snapshot, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_request.errors[:policy_snapshot].none?, "border-red-400 focus:outline-red-600": time_off_request.errors[:policy_snapshot].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

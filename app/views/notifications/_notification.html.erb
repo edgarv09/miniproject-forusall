@@ -1,0 +1,38 @@
+<div id="<%= dom_id notification %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">User:</strong>
+    <%= notification.user_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Time off request:</strong>
+    <%= notification.time_off_request_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Webhook endpoint:</strong>
+    <%= notification.webhook_endpoint_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Channel:</strong>
+    <%= notification.channel %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Event type:</strong>
+    <%= notification.event_type %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Payload:</strong>
+    <%= notification.payload %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Status:</strong>
+    <%= notification.status %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Attempts:</strong>
+    <%= notification.attempts %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Last error:</strong>
+    <%= notification.last_error %>
+  </div>
+</div>

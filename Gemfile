@@ -35,6 +35,7 @@ gem "redis"
 
 # Forms & UI
 gem "simple_form"
+gem "simple_form-tailwind"
 gem "kaminari" # Para paginación
 
 # API Documentation

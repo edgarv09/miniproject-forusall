@@ -1,0 +1,34 @@
+<div id="<%= dom_id time_off_policy %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Time off type:</strong>
+    <%= time_off_policy.time_off_type_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Department:</strong>
+    <%= time_off_policy.department_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Yearly allowance days:</strong>
+    <%= time_off_policy.yearly_allowance_days %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Accrual period:</strong>
+    <%= time_off_policy.accrual_period %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Accrual rate per period:</strong>
+    <%= time_off_policy.accrual_rate_per_period %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Allow negative balance:</strong>
+    <%= time_off_policy.allow_negative_balance? ? "Yes" : "No" %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Effective from:</strong>
+    <%= time_off_policy.effective_from %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Effective to:</strong>
+    <%= time_off_policy.effective_to %>
+  </div>
+</div>
