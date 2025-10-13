@@ -137,7 +137,8 @@ rails generate rspec:install
 
 ```bash
 # Generar configuración de Simple Form
-rails generate simple_form:install --bootstrap
+rails generate simple_form:install
+rails g simple_form:tailwind:install
 ```
 
 ---

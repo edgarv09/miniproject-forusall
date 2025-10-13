@@ -1,0 +1,57 @@
+<%= form_with(model: time_off_policy, class: "contents") do |form| %>
+  <% if time_off_policy.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(time_off_policy.errors.count, "error") %> prohibited this time_off_policy from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% time_off_policy.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :time_off_type_id %>
+    <%= form.text_field :time_off_type_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:time_off_type_id].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:time_off_type_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :department_id %>
+    <%= form.text_field :department_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:department_id].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:department_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :yearly_allowance_days %>
+    <%= form.text_field :yearly_allowance_days, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:yearly_allowance_days].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:yearly_allowance_days].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :accrual_period %>
+    <%= form.text_field :accrual_period, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:accrual_period].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:accrual_period].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :accrual_rate_per_period %>
+    <%= form.text_field :accrual_rate_per_period, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:accrual_rate_per_period].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:accrual_rate_per_period].any?}] %>
+  </div>
+
+  <div class="my-5 flex items-center gap-2">
+    <%= form.label :allow_negative_balance %>
+    <%= form.checkbox :allow_negative_balance, class: ["block shadow-sm rounded-md border order-first h-5 w-5", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:allow_negative_balance].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:allow_negative_balance].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :effective_from %>
+    <%= form.date_field :effective_from, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:effective_from].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:effective_from].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :effective_to %>
+    <%= form.date_field :effective_to, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": time_off_policy.errors[:effective_to].none?, "border-red-400 focus:outline-red-600": time_off_policy.errors[:effective_to].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

@@ -1,0 +1,57 @@
+<%= form_with(model: leave_balance, class: "contents") do |form| %>
+  <% if leave_balance.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(leave_balance.errors.count, "error") %> prohibited this leave_balance from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% leave_balance.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :user_id %>
+    <%= form.text_field :user_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:user_id].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:user_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :time_off_type_id %>
+    <%= form.text_field :time_off_type_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:time_off_type_id].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:time_off_type_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :period_start %>
+    <%= form.date_field :period_start, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:period_start].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:period_start].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :period_end %>
+    <%= form.date_field :period_end, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:period_end].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:period_end].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :opening_balance %>
+    <%= form.text_field :opening_balance, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:opening_balance].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:opening_balance].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :accrued %>
+    <%= form.text_field :accrued, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:accrued].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:accrued].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :used %>
+    <%= form.text_field :used, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:used].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:used].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :remaining %>
+    <%= form.text_field :remaining, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": leave_balance.errors[:remaining].none?, "border-red-400 focus:outline-red-600": leave_balance.errors[:remaining].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>
