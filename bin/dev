@@ -1,16 +1,46 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-if ! gem list foreman -i --silent; then
-  echo "Installing foreman..."
+# -----------------------------------------------------------------------------
+# 🚀 bin/dev – Script de arranque para entorno de desarrollo Rails
+# -----------------------------------------------------------------------------
+# - Instala Foreman si no está disponible.
+# - Valida que Procfile.dev exista.
+# - Maneja señales (Ctrl+C) limpiamente.
+# - Permite pasar argumentos extra: bin/dev -p 4000
+# -----------------------------------------------------------------------------
+
+# 🎨 Colores para mensajes (solo si TTY)
+if [ -t 1 ]; then
+  GREEN=$(printf '\033[0;32m')
+  YELLOW=$(printf '\033[0;33m')
+  RED=$(printf '\033[0;31m')
+  NC=$(printf '\033[0m') # No color
+else
+  GREEN=""; YELLOW=""; RED=""; NC=""
+fi
+
+echo "${GREEN}==> Iniciando entorno de desarrollo...${NC}"
+
+# 🧩 Verificar Foreman
+if ! gem list foreman -i --silent > /dev/null 2>&1; then
+  echo "${YELLOW}Foreman no está instalado. Instalando...${NC}"
   gem install foreman
 fi
 
-# Default to port 3000 if not specified
-export PORT="${PORT:-3000}"
+# 🧱 Verificar Procfile.dev
+if [ ! -f "Procfile.dev" ]; then
+  echo "${RED}Error:${NC} No se encontró Procfile.dev en el directorio actual."
+  exit 1
+fi
 
-# Let the debug gem allow remote connections,
-# but avoid loading until `debugger` is called
+# ⚙️ Variables por defecto
+export PORT="${PORT:-3000}"
 export RUBY_DEBUG_OPEN="true"
 export RUBY_DEBUG_LAZY="true"
 
-exec bundle exec foreman start -f Procfile.dev "$@"
+# 🧹 Manejo de señales (Ctrl+C)
+trap 'echo; echo "${YELLOW}🛑 Deteniendo procesos...${NC}"; kill 0; exit 0' SIGINT SIGTERM EXIT
+
+echo "${GREEN}==> Ejecutando Foreman en el puerto ${PORT}${NC}"
+bundle exec foreman start -f Procfile.dev "$@"

@@ -105,3 +105,5 @@ group :development do
 end
 
 gem "tailwindcss-ruby", "~> 4.1"
+
+gem "avo", "~> 3.25"
